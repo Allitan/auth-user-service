@@ -16,6 +16,7 @@ export function createTypeOrmOptions(
       ? { rejectUnauthorized: false }
       : false,
     synchronize: false,
+    entities: [join(__dirname, '../**/*.entity{.ts,.js}')],
     migrationsTableName: 'migrations',
     migrations: [join(__dirname, 'migrations/*{.ts,.js}')],
   };

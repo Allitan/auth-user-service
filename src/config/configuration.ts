@@ -13,9 +13,15 @@ export interface DatabaseConfiguration {
   ssl: boolean;
 }
 
+export interface AuthenticationConfiguration {
+  jwtSecret: string;
+  jwtExpiresIn: string;
+}
+
 export interface Configuration {
   app: ApplicationConfiguration;
   database: DatabaseConfiguration;
+  auth: AuthenticationConfiguration;
 }
 
 const configuration = (): Configuration => ({
@@ -31,6 +37,10 @@ const configuration = (): Configuration => ({
     password: process.env.DB_PASSWORD as string,
     database: process.env.DB_NAME as string,
     ssl: process.env.DB_SSL === 'true',
+  },
+  auth: {
+    jwtSecret: process.env.JWT_SECRET as string,
+    jwtExpiresIn: process.env.JWT_EXPIRES_IN as string,
   },
 });
 
